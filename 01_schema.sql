@@ -2,15 +2,16 @@
 -- 01_schema.sql : Schéma de la base "Buvette de l'INSEA"
 -- ============================================================
 
--- 1. Table des étudiants (avec suivi du solde / crédit)
+-- 1. Table des étudiants (avec suivi de l'ardoise / dette)
 CREATE TABLE STUDENTS (
     student_id   NUMBER(6)     PRIMARY KEY,
     promo        VARCHAR2(5)   NOT NULL,
     filiere      VARCHAR2(20)  NOT NULL,
     email        VARCHAR2(100) UNIQUE NOT NULL,
-    balance_dh   NUMBER(8, 2)  DEFAULT 0 NOT NULL,
+    debt_dh      NUMBER(8, 2)  DEFAULT 0 NOT NULL,
     CONSTRAINT chk_promo   CHECK (promo IN ('1A', '2A', '3A')),
-    CONSTRAINT chk_balance CHECK (balance_dh >= -200) -- Plafond d'ardoise à -200 DH
+    CONSTRAINT chk_filiere CHECK (filiere IN ('DS', 'DSE', 'AF', 'RO', 'STAICO', 'DEMO')),
+    CONSTRAINT chk_debt    CHECK (debt_dh >= 0 AND debt_dh <= 200) -- Plafond d'ardoise à 200 DH
 );
 
 -- 2. Table des produits vendus à la buvette
