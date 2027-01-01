@@ -2,7 +2,7 @@
 -- 01_schema.sql : Schéma de la base "Buvette de l'INSEA"
 -- ============================================================
 
--- 1. Table des étudiants (avec suivi de l'ardoise / dette)
+-- 1. Table des étudiants (suivi de l'ardoise / dette)
 CREATE TABLE STUDENTS (
     student_id   NUMBER(6)     PRIMARY KEY,
     promo        VARCHAR2(5)   NOT NULL,
@@ -11,7 +11,7 @@ CREATE TABLE STUDENTS (
     debt_dh      NUMBER(8, 2)  DEFAULT 0 NOT NULL,
     CONSTRAINT chk_promo   CHECK (promo IN ('1A', '2A', '3A')),
     CONSTRAINT chk_filiere CHECK (filiere IN ('DS', 'DSE', 'AF', 'RO', 'STAICO', 'DEMO')),
-    CONSTRAINT chk_debt    CHECK (debt_dh >= 0 AND debt_dh <= 200) -- Plafond d'ardoise à 200 DH
+    CONSTRAINT chk_debt    CHECK (debt_dh >= 0 AND debt_dh <= 200)
 );
 
 -- 2. Table des produits vendus à la buvette
@@ -23,7 +23,7 @@ CREATE TABLE PRODUCTS (
     cost_dh        NUMBER(6, 2)  NOT NULL,
     stock_qty      NUMBER(6)     DEFAULT 0 NOT NULL,
     is_perishable  CHAR(1)       DEFAULT 'N' NOT NULL,
-    CONSTRAINT chk_category   CHECK (category IN ('Boisson', 'Sandwich', 'Snack', 'Cafe', 'Viennoiserie')),
+    CONSTRAINT chk_category   CHECK (category IN ('Cafe', 'Viennoiserie', 'Sandwich', 'Boisson', 'Snack')),
     CONSTRAINT chk_price      CHECK (price_dh > 0),
     CONSTRAINT chk_cost       CHECK (cost_dh >= 0),
     CONSTRAINT chk_stock      CHECK (stock_qty >= 0),
@@ -39,8 +39,8 @@ CREATE TABLE ORDERS (
     payment_method  VARCHAR2(20)  NOT NULL,
     is_paid         CHAR(1)       DEFAULT 'Y' NOT NULL,
     CONSTRAINT fk_orders_student FOREIGN KEY (student_id) REFERENCES STUDENTS(student_id),
-    CONSTRAINT chk_time_slot     CHECK (time_slot IN ('Matin', 'Pause 10h', 'Midi', 'Apres-midi')),
-    CONSTRAINT chk_payment       CHECK (payment_method IN ('Cash', 'Credit', 'Carte')),
+    CONSTRAINT chk_time_slot     CHECK (time_slot IN ('Matin', 'Petit-dej 10h30', 'Dejeuner 12h30', 'Soir 18h')),
+    CONSTRAINT chk_payment       CHECK (payment_method IN ('Cash', 'Credit')),
     CONSTRAINT chk_is_paid       CHECK (is_paid IN ('Y', 'N'))
 );
 
