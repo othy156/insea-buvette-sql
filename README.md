@@ -11,7 +11,6 @@ Projet de modélisation et d'analyse SQL d'une buvette étudiante (INSEA Rabat),
 | `03_queries.sql` | 10 requêtes analytiques Oracle SQL (chiffre d'affaires par créneau, marges, dettes par filière avec `ROLLUP`, taux de perte, CTE). |
 | `04_transaction.sql` | Scénario transactionnel complet avec `INSERT`, `UPDATE`, `SAVEPOINT`, `ROLLBACK TO` et `COMMIT`. |
 | `SKILLS.md` | Liste des compétences SQL mobilisées dans le projet. |
-| `AI.md` | Transparence sur l'utilisation de l'IA lors de la conception. |
 
 ## Règles métier clés
 
